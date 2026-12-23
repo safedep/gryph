@@ -14,6 +14,9 @@ jobs:
   run-test:
     timeout-minutes: 15
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # setup-pmg gets a SafeDep Cloud credential with GitHub OIDC
     steps:
       - name: Checkout Source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
@@ -21,7 +24,6 @@ jobs:
       - name: Set up PMG
         uses: $/.github/actions/setup-pmg
         with:
-          api-key: ${{ secrets.SAFEDEP_CLOUD_API_KEY }}
           tenant-id: ${{ secrets.SAFEDEP_CLOUD_TENANT_DOMAIN }}
           network-profile: .github/pmg/network/ci-run-test.yml
 
@@ -67,6 +69,9 @@ jobs:
   fuzz:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # setup-pmg gets a SafeDep Cloud credential with GitHub OIDC
     steps:
       - name: Checkout Source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
@@ -74,7 +79,6 @@ jobs:
       - name: Set up PMG
         uses: $/.github/actions/setup-pmg
         with:
-          api-key: ${{ secrets.SAFEDEP_CLOUD_API_KEY }}
           tenant-id: ${{ secrets.SAFEDEP_CLOUD_TENANT_DOMAIN }}
           network-profile: .github/pmg/network/ci-fuzz.yml
 
@@ -92,6 +96,9 @@ jobs:
   bench-hook:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # setup-pmg gets a SafeDep Cloud credential with GitHub OIDC
     steps:
       - name: Checkout Source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
@@ -99,7 +106,6 @@ jobs:
       - name: Set up PMG
         uses: $/.github/actions/setup-pmg
         with:
-          api-key: ${{ secrets.SAFEDEP_CLOUD_API_KEY }}
           tenant-id: ${{ secrets.SAFEDEP_CLOUD_TENANT_DOMAIN }}
           network-profile: .github/pmg/network/ci-bench-hook.yml
 
@@ -140,6 +146,9 @@ jobs:
   verify-schema:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # setup-pmg gets a SafeDep Cloud credential with GitHub OIDC
     steps:
       - name: Checkout Source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
@@ -147,7 +156,6 @@ jobs:
       - name: Set up PMG
         uses: $/.github/actions/setup-pmg
         with:
-          api-key: ${{ secrets.SAFEDEP_CLOUD_API_KEY }}
           tenant-id: ${{ secrets.SAFEDEP_CLOUD_TENANT_DOMAIN }}
           network-profile: .github/pmg/network/ci-verify-schema.yml
 
@@ -166,6 +174,9 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # setup-pmg gets a SafeDep Cloud credential with GitHub OIDC
     steps:
       - name: Checkout Source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
@@ -174,7 +185,6 @@ jobs:
         if: runner.os == 'Linux'
         uses: $/.github/actions/setup-pmg
         with:
-          api-key: ${{ secrets.SAFEDEP_CLOUD_API_KEY }}
           tenant-id: ${{ secrets.SAFEDEP_CLOUD_TENANT_DOMAIN }}
           network-profile: .github/pmg/network/ci-acceptance.yml
 
@@ -388,6 +398,9 @@ jobs:
   goreleaser-test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # setup-pmg gets a SafeDep Cloud credential with GitHub OIDC
     steps:
       - name: Checkout Source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
@@ -395,7 +408,6 @@ jobs:
       - name: Set up PMG
         uses: $/.github/actions/setup-pmg
         with:
-          api-key: ${{ secrets.SAFEDEP_CLOUD_API_KEY }}
           tenant-id: ${{ secrets.SAFEDEP_CLOUD_TENANT_DOMAIN }}
           network-profile: .github/pmg/network/ci-goreleaser-test.yml
 
